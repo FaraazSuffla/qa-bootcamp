@@ -1,5 +1,18 @@
-.obsidian/
+# Obsidian local UI state (keep .obsidian/snippets/ tracked!)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
 .trash/
-03-My-Workspace/Current-Submission.md
+
+# Python & Playwright artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+test-results/
+playwright-report/
+
+# OS files
 .DS_Store
 Thumbs.db

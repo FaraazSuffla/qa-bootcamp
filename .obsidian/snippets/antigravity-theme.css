@@ -1,0 +1,92 @@
+/* Official Google Antigravity Color Scheme for Obsidian */
+body.theme-dark {
+  --background-primary: #121316 !important;
+  --background-primary-alt: #181a1f !important;
+  --background-secondary: #16181d !important;
+  --background-secondary-alt: #1c2128 !important;
+  --background-modifier-border: #2b303b !important;
+  --background-modifier-hover: #212630 !important;
+  --background-modifier-active-hover: #282e3a !important;
+
+  --text-normal: #e8eaed !important;
+  --text-muted: #9aa0a6 !important;
+  --text-faint: #5f6368 !important;
+
+  --interactive-accent: #4285f4 !important;
+  --interactive-accent-hover: #669df6 !important;
+  --text-accent: #669df6 !important;
+  --text-accent-hover: #8ab4f8 !important;
+
+  --h1-color: #ffffff !important;
+  --h2-color: #669df6 !important;
+  --h3-color: #81c995 !important;
+  --h4-color: #fdd663 !important;
+  --inline-title-color: #ffffff !important;
+
+  --code-background: #1c2128 !important;
+  --code-normal: #81c995 !important;
+  --checkbox-color: #34a853 !important;
+  --checkbox-color-hover: #81c995 !important;
+  --link-color: #669df6 !important;
+  --link-unresolved-color: #f28b82 !important;
+
+  --tab-background-active: #121316 !important;
+  --titlebar-background: #16181d !important;
+  --titlebar-background-focused: #16181d !important;
+  --ribbon-background: #121316 !important;
+}
+
+/* Carbon Canvas & Slate Sidebar */
+body.theme-dark .workspace-leaf-content,
+body.theme-dark .view-content,
+body.theme-dark .markdown-source-view.mod-cm6 .cm-scroller,
+body.theme-dark .markdown-preview-view {
+  background-color: #121316 !important;
+}
+
+body.theme-dark .workspace-split.mod-left-split .workspace-leaf-content,
+body.theme-dark .nav-files-container {
+  background-color: #16181d !important;
+}
+
+/* Google Antigravity 4-Color Spectrum Accent on H1 */
+body.theme-dark .inline-title,
+body.theme-dark .HyperMD-header-1,
+body.theme-dark .markdown-preview-view h1 {
+  background: linear-gradient(90deg, #ffffff 0%, #669df6 45%, #81c995 70%, #fdd663 88%, #f28b82 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Antigravity 4-Color Callout Cards (Blue, Green, Yellow, Red) */
+body.theme-dark .callout[data-callout="info"] {
+  --callout-color: 66, 133, 244 !important;
+  background-color: #1c2128 !important;
+  border: 1px solid #2b303b !important;
+  border-left: 3px solid #4285f4 !important;
+}
+body.theme-dark .callout[data-callout="example"] {
+  --callout-color: 52, 168, 83 !important;
+  background-color: #1c2128 !important;
+  border: 1px solid #2b303b !important;
+  border-left: 3px solid #34a853 !important;
+}
+body.theme-dark .callout[data-callout="todo"] {
+  --callout-color: 251, 188, 4 !important;
+  background-color: #1c2128 !important;
+  border: 1px solid #2b303b !important;
+  border-left: 3px solid #fbbc04 !important;
+}
+body.theme-dark .callout[data-callout="question"] {
+  --callout-color: 234, 67, 53 !important;
+  background-color: #1c2128 !important;
+  border: 1px solid #2b303b !important;
+  border-left: 3px solid #ea4335 !important;
+}
+
+/* Terminal-style Code Blocks matching Antigravity CLI */
+body.theme-dark .markdown-preview-view pre,
+body.theme-dark .HyperMD-codeblock {
+  background-color: #1c2128 !important;
+  border-color: #2b303b !important;
+}
