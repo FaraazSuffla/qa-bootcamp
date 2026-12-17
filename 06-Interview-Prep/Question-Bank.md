@@ -19,3 +19,14 @@
 ### Q2 (Lesson 1.1.2): *"What does 'Shift-Left Testing' mean, and can you give a real example of how you'd apply it on an Agile team?"*
 - **Your Answer:** Shift-Left Testing means moving testing activities earlier in the SDLC to catch bugs and requirement ambiguities before coding starts. For example, holding a "Three Amigos" meeting (PO, Dev, QA) before a sprint to brainstorm checkout discount edge cases (expired codes, case sensitivity, stacked discounts) and write Given-When-Then Acceptance Criteria upfront.
 - **Senior Polish Tip:** Keep a tight 20-second spoken version ready using a form you tested yourself (e.g., catching missing required-field indicators and future-date Date of Birth bugs in wireframes before Sprint coding begins).
+
+### Q1 (Lesson 1.1.3): *"A Product Manager hands you a User Story that says: 'As a user, I want to upload a profile picture so my account feels personalized.' What 3 clarifying questions do you ask before sprint planning ends?"*
+- **Your Answer:**
+  1. **File Constraints and Validation:** What file formats (JPG, PNG, WebP) and maximum file size (e.g., 5MB) are allowed, and what error message appears on an unsupported file?
+  2. **Image Processing and Display:** Will the system automatically crop, resize, or compress the image into a square or circle avatar, or do we need a cropping UI?
+  3. **Lifecycle and Security:** Can users replace or delete an existing profile picture, and are uploaded files scanned for malicious content or inappropriate media?
+- **Senior Polish Tip:** Good coverage of validation, rendering, and security. Keep one backup edge case in mind for follow-ups: what default avatar or broken-image fallback displays when a user has no photo or a slow network fails to load it?
+
+### Q2 (Lesson 1.1.3): *"What is the difference between a 'happy path' and an 'edge case' in a user story, and why do developers sometimes miss edge cases?"*
+- **Your Answer:** A happy path is the ideal, standard flow where everything works without errors (such as an HR Admin entering valid employee details and clicking save). An edge case is an unusual or boundary scenario at the extremes of normal use (such as a 100-character hyphenated name, a duplicate email, or losing internet mid-save). Developers often miss edge cases because they focus on core functional logic first under tight sprint deadlines, and anything missing from Acceptance Criteria gets assumed out of scope or overlooked.
+- **Senior Polish Tip:** Lead with the 1-sentence contrast, give 1 concrete boundary example from your own testing, and frame the developer reason empathetically (time pressure and missing Acceptance Criteria, not carelessness).

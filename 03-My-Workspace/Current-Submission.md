@@ -1,66 +1,77 @@
-# Interactive Lesson 1.1.3: Reading User Stories and Spotting Ambiguity
+# Interactive Lesson 1.1.4: Writing Gherkin (Given-When-Then) Acceptance Criteria
 **Epic:** Epic 1: The QA Mindset and Manual Testing Foundations | **Sprint:** 1.1: Risk and Requirements | **Status:** In Progress
 
-> [!info]+ 1. Concept (15–20 mins)
-> In Agile teams, requirements rarely arrive as 50-page specification documents. Instead, they arrive as **[[User Story|User Stories]]**, usually written in this template:
-> > *"As a **[user role]**, I want **[action/feature]**, so that **[business value]**."*
+> [!info]+ 1. Concept (15 to 20 mins)
+> Once your team resolves ambiguities in a [[User Story]], you lock those decisions into **[[Acceptance Criteria]]**: the exact conditions a feature must pass before it can be marked Done.
 >
-> Product Managers write user stories around the **"happy path"** (when everything goes right). A great QA engineer reads between the lines using [[Shift-Left Testing]] to spot **ambiguity** (anything left unstated that could cause a developer to guess wrong or skip an edge case).
+> One of the cleanest ways to write Acceptance Criteria is **[[Gherkin]]**, a structured plain-English format built around **[[Given-When-Then]]**:
+> - **Feature:** The capability being built (for example, `Employee Directory Management`).
+> - **Scenario:** One specific rule or behavior to verify (happy path, negative validation, or edge case).
+> - **Given:** The starting state or precondition *before* the user acts (for example, `Given an HR Admin is on the Employee Directory page`).
+> - **When:** The action the user or system takes (for example, `When the HR Admin searches for "cierra"`).
+> - **Then:** The observable result you assert (for example, `Then only matching active employee rows are displayed`).
+> - **And:** Adds extra preconditions, actions, or checks without repeating `Given`, `When`, or `Then`.
 >
-> Whenever you read a [[User Story]], scan it through **5 QA Question Lenses**:
-> 1. **Inputs and Boundaries:** What characters, formats, and min/max lengths or numbers are allowed? (e.g., Can `Age` be `0`, `-5`, or `999`?)
-> 2. **Required vs. Optional:** Which fields are mandatory, and how does the UI tell the user?
-> 3. **Error and Edge States:** What exact error message appears on invalid input? What happens on duplicate entries or empty states?
-> 4. **Permissions and Roles:** Who is allowed to create, edit, search, or delete records?
-> 5. **System and Persistence:** What happens right after submitting (modal closes, page refreshes, toast notification, data saved)?
+> **Golden Rule (Behavior Over Implementation):** Write Gherkin about *what* the user does and sees, never *how* the HTML is wired.
+> - **Bad (Imperative and brittle):** `When I click "#submit" and check if ".form-control:invalid" has red border`
+> - **Good (Declarative and durable):** `When the user submits an invalid email format, Then the form stays open and displays an invalid-email error`
 >
-> **Pro Tip (How Senior QAs Ask):** Instead of dictating *"Fix Age,"* offer concrete options: *"Should Age accept only integers between 18 and 100, and what error message should show if someone enters `0` or `-1`?"*
+> Why? Later in Epic 4, Playwright scripts will read these exact scenarios as a test blueprint, and HTML IDs change far more often than business rules.
 
-> [!example]+ 2. Step-by-Step Walkthrough (30–45 mins)
-> Let's examine a real data-entry and search feature on DemoQA and reverse-engineer the missing rules.
-> - [ ] Step 1: Open **Google Chrome** and go to [DemoQA Web Tables](https://demoqa.com/webtables).
-> - [ ] Step 2: Click the **Add** button to open the **Registration Form** modal (`First Name`, `Last Name`, `Email`, `Age`, `Salary`, `Department`).
-> - [ ] Step 3: Press `F12` to open **Chrome DevTools**, inspect the **Age** and **Salary** inputs (`Ctrl+Shift+C`), and look at their HTML attributes (like `maxlength` or `pattern`).
-> - [ ] Step 4: Try submitting valid-looking edge values: enter `0` or `99` in **Age**, or `0` in **Salary**, or try adding a **duplicate** employee with the exact same First Name, Last Name, and Email as an existing row. Observe what happens!
-> - [ ] Step 5: Close or submit the modal, then test the **Type to search** box at the top right. Try searching a partial name (e.g., `cie`), uppercase vs. lowercase (`CIERRA`), a number (like `39` for Age), or spaces (`   `).
-> - [ ] Step 6: Notice also the **Edit** (pencil) and **Delete** (trash) icons on each row. Does deleting ask for confirmation first, or delete immediately?
+> [!example]+ 2. Step-by-Step Walkthrough (30 to 45 mins)
+> Let's trace how a live UI flow maps cleanly into declarative Gherkin using [DemoQA Web Tables](https://demoqa.com/webtables).
+> - [ ] Step 1: Open [DemoQA Web Tables](https://demoqa.com/webtables) in Chrome and press `F12` to open DevTools.
+> - [ ] Step 2: Click **Add**, type `not-an-email` in **Email**, fill the remaining fields with valid text/numbers, and click **Submit**. Notice the form stays open and the Email input gets a red border (inspect it to see `border-color` or `:invalid`).
+> - [ ] Step 3: Now translate that check into **Given-When-Then** *without* mentioning CSS borders or IDs:
+>   - `Given` the HR Admin has opened the Add Employee form
+>   - `When` they enter an invalid email format `"not-an-email"` and submit the form
+>   - `Then` the record is not added to the table
+>   - `And` the Email field indicates an invalid input error
+> - [ ] Step 4: Next, close the modal and type `Vega` into the **Type to search** box. Observe how the table updates instantly from 3 rows to 1 matching row (`Cierra Vega`).
+> - [ ] Step 5: Draft a mental `Given-When-Then` for that search flow: what was true *before* typing (`Given` existing employee records), what happened (`When` searching `"Vega"`), and what changed (`Then` only `Cierra Vega` appears).
+> - [ ] Step 6: Clear the search box and type `zzzzzz` so zero rows appear. Notice the `"No rows found"` state. Think about how you would assert that empty state in a `Then` step.
 
-> [!todo]+ 3. Hands-On Task (45–60 mins)
-> Imagine your Product Manager hands you this vague **User Story** in Sprint Refinement for a new internal tool modeled after [DemoQA Web Tables](https://demoqa.com/webtables):
+> [!todo]+ 3. Hands-On Task (45 to 60 mins)
+> Take the **HR Employee Directory** User Story and the concrete pre-dev rules you created in Lesson 1.1.3, and write **3 complete [[Gherkin]] Acceptance Criteria scenarios** inside **My Task Answers**:
 >
 > > **User Story:** *"As an HR Admin, I want to add new employees to the directory and search for them by keyword, so that I can quickly find and manage staff records."*
 >
-> Put on your Senior QA hat and complete both parts in **My Task Answers**:
-> 1. **Spot 4 Ambiguities (Across Different Lenses):** Identify **4 specific gaps or missing rules** in this story (covering areas like **Age**, **Salary**, **Email / Duplicate Records**, **Search**, or **Delete**). For **each** of the 4 gaps, write:
->    - **The Gap / Ambiguity** (what the story forgot to define)
->    - **Your Collaborative Question** for the PM/Developer (phrase it as a clear question with concrete options, rather than telling them what to do)
->    - **Specific Risk (`Likelihood × Impact`)** if left undefined
-> 2. **Concrete Pre-Dev Business Rules:** Write **3 concrete, testable business rules** (with exact boundaries, formats, or behaviors, not generic labels) that the team must agree on *before* coding starts.
+> Include these **3 distinct Scenarios** under one `Feature:` block:
+> 1. **Scenario 1 (Happy Path):** Successfully adding a valid new employee to the directory.
+> 2. **Scenario 2 (Negative / Validation Path):** Blocking a duplicate Work Email (or missing required field) with an exact inline error message.
+> 3. **Scenario 3 (Search or Soft-Delete Edge Case):** Case-insensitive partial keyword search, zero-result empty state, or soft-delete hiding an inactive employee from search results (bonus challenge: test the rehire edge case we flagged!).
+>
+> **Strict Checklist Before Submitting:**
+> - Every scenario has `Scenario:`, `Given`, `When`, and `Then` (using `And` where needed).
+> - Use concrete sample values (like `"ada.lovelace@company.com"` or `"cie"`) instead of vague placeholders like `"valid data"`.
+> - Zero HTML tags, CSS selectors, or element IDs (`#submit`, `<div>`, `rgb(220, 53, 69)`).
+> - Proofread for typos before submitting!
 
-### ✍️ My Task Answers
-*(Type your answers below)*
-- **1. Spot 4 Ambiguities:**
-  1. **Gap:** 
-     - **Question:** 
-     - **Risk (Likelihood × Impact):** 
-  2. **Gap:** 
-     - **Question:** 
-     - **Risk (Likelihood × Impact):** 
-  3. **Gap:** 
-     - **Question:** 
-     - **Risk (Likelihood × Impact):** 
-  4. **Gap:** 
-     - **Question:** 
-     - **Risk (Likelihood × Impact):** 
-- **2. Concrete Pre-Dev Business Rules:**
-  1. 
-  2. 
-  3. 
+### My Task Answers
+*(Write your Feature and 3 Gherkin scenarios below)*
+```gherkin
+Feature: HR Employee Directory Management
+
+  Scenario: 
+    Given 
+    When 
+    Then 
+
+  Scenario: 
+    Given 
+    When 
+    Then 
+
+  Scenario: 
+    Given 
+    When 
+    Then 
+```
 
 > [!question]+ 4. Quick Check (Interview Prep)
-> **Q1:** *"A Product Manager hands you a User Story that says: 'As a user, I want to upload a profile picture so my account feels personalized.' What 3 clarifying questions do you ask before sprint planning ends?"*
-> **Q2:** *"What is the difference between a 'happy path' and an 'edge case' in a user story, and why do developers sometimes miss edge cases?"*
+> **Q1:** *"Why should Gherkin scenarios describe user behavior and business outcomes instead of clicking specific CSS selectors or checking HTML element IDs?"*
+> **Q2:** *"When a developer asks 'How do we know when this User Story is done?', how do Acceptance Criteria in Given-When-Then format help both QA and developers?"*
 
-### ✍️ My Quick Check Answers
+### My Quick Check Answers
 - **A1:** 
 - **A2:** 

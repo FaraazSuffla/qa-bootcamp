@@ -93,3 +93,9 @@ Apply these rules whenever generating reviews, wiki notes, interview answers, or
 - **Ban Ampersands (`&`):** Never use `&` in prose, headings, or bullet points. Always write out the word "and" instead (only allow `&` inside URL query strings or code syntax like `&&`).
 - **Write Like a Real Senior Engineer:** Mix short, punchy sentences with detailed technical explanations. Speak directly and practically without robotic cheerleading or vague generalizations.
 - **Concrete Details Only:** Anchor every feedback point, bug report, and wiki example in specific UI elements, HTTP codes, selectors, or edge cases rather than broad summaries.
+## Automatic GitHub Sync Rule
+- Immediately after completing `Review my submission` and updating all vault files, run `git add -A && git commit -m "Complete Lesson [Number]: [Short Title]" && git push origin main` in the vault root so progress is automatically backed up to GitHub.
+
+## External Code and Tool Submissions
+- For coding, SQL, or Postman tasks completed in VS Code or external tools, I may write the file path (for example, `03-My-Workspace/Python-Playwright/test_login.py`) and terminal output inside `Current-Submission.md` instead of pasting the full code.
+- When reviewing, read the referenced file directly from disk, provide line-level code review feedback, and keep the code file organized in `03-My-Workspace/` or `05-Portfolio-Milestones/`.

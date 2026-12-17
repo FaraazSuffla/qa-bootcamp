@@ -11,7 +11,7 @@ status: in-progress
 ## Sprint Progress
 - [x] **Lesson 1.1.1:** [[Quality Assurance (QA)]] vs. [[Quality Control (QC)]] and [[Risk-Based Testing]]
 - [x] **Lesson 1.1.2:** [[SDLC]] vs. [[STLC]] and [[Shift-Left Testing]]
-- [ ] **Lesson 1.1.3:** Reading [[User Story|User Stories]] and Spotting Ambiguity
+- [x] **Lesson 1.1.3:** Reading [[User Story|User Stories]] and Spotting Ambiguity
 - [ ] **Lesson 1.1.4:** Writing [[Gherkin]] ([[Given-When-Then]]) [[Acceptance Criteria]]
 
 ---
@@ -139,6 +139,54 @@ Answer these two questions in your own words:
 ### 1. Concept
 - **[[User Story]]:** A short Agile requirement written from the user's perspective (*"As a [role], I want [goal], so that [value]"*).
 - **Spotting Ambiguity:** User stories focus on the *happy path* and often omit boundary limits, required indicators, error states, and permissions. QA probes these gaps *before* coding using 5 lenses: **Inputs and Boundaries**, **Required vs. Optional**, **Error and Edge States**, **Permissions**, and **Persistence/Confirmation**.
+
+### Student Submission (Lesson 1.1.3)
+- **1. Spot 4 Ambiguities:**
+  1. **Gap:** The story does not define which characters (letters, digits, spaces, hyphens, or apostrophes) are allowed in the First Name and Last Name fields.
+     - **Question:** Should First Name and Last Name block digits (0-9) and symbols like @#$% while allowing hyphens (-), apostrophes ('), and spaces, and what inline error message should appear if invalid characters are entered?
+     - **Risk (Likelihood × Impact):** Medium Likelihood the HR admin accidentally mistypes the persons name. Medium Impact as searching for the person in future due to accidental added or removed letters causes delays when having to quickly find manage staff records is valuable.
+  2. **Gap:** The story uses the vague phrase 'manage staff records' without specifying whether editing or deleting existing employees is included in scope, or how deletion should behave.
+     - **Question:** Should managing staff records include edit and delete options in this current or future story?
+     - **Risk (Likelihood × Impact):** Medium-High Risk: Medium likelihood that the developer skips adding an edit feature when the HR Admin expected it, and medium-high impact because an HR manager could enter incorrect employee details into the database with no way to fix that record.
+  3. **Gap:** (Accidental paste of Question) Which fields should be required versus optional for an entry to be valid (for example, First Name, Last Name, and Email mandatory while Age, Salary, and Department are optional), and should missing required fields be marked with * and display inline red error text such as "This field is required"?
+     - **Question:** which fields will be required vs optional in order for a entry to be valid, and what type of error should we display if the HR admin misses required information?
+     - **Risk (Likelihood × Impact):** Medium-High likelihood HR admin rushes through a form without knowing whats optional and what is not. High impact that someone does not get added to the directory due to forcing optional fields or being unable to contact the person due to required fields missing such as phone number or email address.
+  4. **Gap:** The story does not define how the system handles duplicate employee records or zero-result keyword searches, nor which fields the search bar actually queries.
+     - **Question:** Should the system block duplicate entries based on a unique Work Email address, and should the keyword search perform a case-insensitive partial match across First Name, Last Name, Email, and Department?
+     - **Risk (Likelihood × Impact):** High likelihood that an HR Admin searches using a partial name or department or accidentally re-adds an existing staff member and high impact because overly strict exact-match searching leads to false "not found" results, causing duplicate records and corrupted directory data.
+- **2. Concrete Pre-Dev Business Rules:**
+  1. Duplicate Record Prevention: The system must treat Work Email as a unique identifier (case-insensitive). If an HR Admin submits a new employee with an email address that already exists in the directory, the system must block the save and display the inline error: "An employee with this email address already exists."
+  2. Search Behavior and Matching: The keyword search bar must execute a case-insensitive, partial-match (CONTAINS) query across First Name, Last Name, Email, and Department after at least 2 characters are typed, returning active employees sorted alphabetically by Last Name (A-Z).
+  3. Soft-Delete Data Protection: Deleting or removing an employee from the directory must perform a soft delete (Status = Inactive) rather than permanently purging the database record, hiding the employee from standard search results while preserving historical audit trails.
+- **Quick Check Answers:**
+  - **A1:**
+    1. File Constraints and Validation: "What file formats (e.g., JPG, PNG, WebP) and maximum file size (e.g., 5MB) are allowed, and what error message should appear if a user uploads an unsupported file?"
+    2. Image Processing and Display: "Will the system automatically crop, resize, or compress the image into a square/circle avatar, or do we need a cropping tool in the UI?"
+    3. Lifecycle and Security: "Can users replace or delete an existing profile picture, and are uploaded images scanned for malicious content or inappropriate media?"
+  - **A2:**
+    - Difference: A happy path is the ideal, standard scenario where everything works as expected without errors (e.g., an HR Admin enters valid employee details and clicks save). An edge case is an unusual, boundary, or unexpected scenario at the extremes of normal usage (e.g., entering a hyphenated name with 100 characters, submitting a duplicate email, or losing internet connection mid-save).
+    - Why Developers Miss Edge Cases: Developers naturally focus on building the core functional logic first ("making it work"). Under tight sprint deadlines, if edge cases are not explicitly written in the Acceptance Criteria, developers either assume they are out of scope or overlook rare user behaviors and data anomalies.
+
+### Senior Engineer Review
+- **Status:** ✅ **Passed. Ready for Lesson 1.1.4.**
+- **What you did well:**
+  - **Full 5-Lens Coverage:** Your 4 ambiguities span Inputs/Boundaries, Scope/Persistence, Required vs. Optional, and Search/Duplicate Edge States rather than repeating the same angle.
+  - **Strong, testable Pre-Dev Business Rules:** Rules 1, 2, and 3 define concrete boundaries (`>= 2` characters, A-Z sorting, case-insensitive Work Email uniqueness, exact inline error text, and `Status = Inactive` soft delete). Any developer or tester can verify those rules immediately.
+  - **Sharp interview answers:** Your profile-picture clarifying questions cover formats, size limits, cropping, replacement, and security scanning, and your Happy Path vs. Edge Case distinction uses concrete examples.
+- **Points to sharpen (Coach's Notes):**
+  1. **Check every field against the real UI:** In Item 3's Risk, you referenced `phone number`, which does not exist on the DemoQA Web Tables form (`First Name`, `Last Name`, `Email`, `Age`, `Salary`, `Department` only). Always verify field names against the actual screen or wireframe before sharing notes.
+  2. **Keep Gaps and Questions aligned and watch paste-overs:** In Item 3, you accidentally pasted the revised Question into the `Gap` slot and left the unedited question below it. In Item 2 and Item 4, your `Gap` mentioned deletion behavior and zero-result searches, yet your `Question` left both out. Every issue raised in a Gap should have a matching question with concrete options.
+  3. **Spot cross-rule edge cases:** Look at how your own Rules 1 and 3 interact. If Rule 3 soft-deletes an employee (`Status = Inactive`) and Rule 1 blocks duplicate Work Emails across the directory, what happens when a former employee is **rehired** with the same Work Email? Also test what Rule 2 does when an HR Admin types leading spaces (`"   "`) before the 2-character threshold.
+  4. **Proofread before submitting:** Catch leftover copy-paste fragments (`and Last Name and Last Name`, `4. -`, `whats`, `persons`, `a entry`).
+
+---
+
+## Lesson 1.1.4: Writing [[Gherkin]] ([[Given-When-Then]]) [[Acceptance Criteria]]
+
+### 1. Concept
+- **[[Acceptance Criteria]]:** The specific, testable conditions a User Story must satisfy before the Product Owner marks it Done.
+- **[[Gherkin]]:** A structured plain-English syntax (`Feature`, `Scenario`, `Given`, `When`, `Then`, `And`) used to write clear Acceptance Criteria that double as living documentation and automated test specs.
+- **[[Given-When-Then]]:** `Given` sets the precondition, `When` describes the user or system action, and `Then` asserts the observable outcome. Keep steps focused on *behavior*, not fragile UI selectors.
 
 ### Senior Engineer Review
 *(Pending your submission!)*
