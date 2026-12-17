@@ -112,3 +112,6 @@ Apply these rules whenever generating reviews, wiki notes, interview answers, or
 - **Ban Ampersands (`&`):** Never use `&` in prose, headings, or bullet points. Always write out the word "and" instead (only allow `&` inside URL query strings or code syntax like `&&`).
 - **Write Like a Real Senior Engineer:** Mix short, punchy sentences with detailed technical explanations. Speak directly and practically without robotic cheerleading or vague generalizations.
 - **Concrete Details Only:** Anchor every feedback point, bug report, and wiki example in specific UI elements, HTTP codes, selectors, or edge cases rather than broad summaries.
+## Automatic Resource Builder (`07-Resources/`)
+- Whenever I complete a Sprint, automatically create or update a practical cheat sheet or reusable template in `07-Resources/` covering the tools, syntax, or templates learned in that Sprint (for example, Gherkin syntax, RTM templates, HTTP status codes, SQL joins, or Playwright locators).
+- Keep `04-Concepts-Wiki/` focused on short concept definitions, and use `07-Resources/` for multi-topic cheat sheets, syntax tables, and copy-paste templates.
