@@ -115,3 +115,9 @@ Apply these rules whenever generating reviews, wiki notes, interview answers, or
 ## Automatic Resource Builder (`07-Resources/`)
 - Whenever I complete a Sprint, automatically create or update a practical cheat sheet or reusable template in `07-Resources/` covering the tools, syntax, or templates learned in that Sprint (for example, Gherkin syntax, RTM templates, HTTP status codes, SQL joins, or Playwright locators).
 - Keep `04-Concepts-Wiki/` focused on short concept definitions, and use `07-Resources/` for multi-topic cheat sheets, syntax tables, and copy-paste templates.
+
+## Model Strategy and Quota Hygiene (Google AI Pro)
+- **Default Daily Study Mode:** Run sessions on `Gemini Helium (High)` for fast lesson loading (`go`), quick hints, and routine drills while conserving 5-hour quota.
+- **Deep Review and Architecture Mode:** Use `Orchestrator (Gemini 4 Neon Planner + Gemini Helium Executor)` or `Gemini 4 Neon (High)` for multi-file `Review my submission` grading, Playwright flaky-test root-cause debugging, and End-of-Epic Milestone builds.
+- **Milestone Model Reminder:** Whenever all Sprints in an Epic are completed and we begin an Epic Milestone Deliverable in `05-Portfolio-Milestones/`, remind me to check `/model` and switch to `Orchestrator` or `Gemini 4 Neon (High)` for deeper architectural planning.
+- **Token-Efficient Vault Operations:** Batch file reads and multi-file vault updates cleanly without redundant narration so quota stays focused on technical feedback and code review.
