@@ -121,3 +121,9 @@ Apply these rules whenever generating reviews, wiki notes, interview answers, or
 - **Deep Review and Architecture Mode:** Use `Orchestrator (Gemini 4 Neon Planner + Gemini Helium Executor)` or `Gemini 4 Neon (High)` for multi-file `Review my submission` grading, Playwright flaky-test root-cause debugging, and End-of-Epic Milestone builds.
 - **Milestone Model Reminder:** Whenever all Sprints in an Epic are completed and we begin an Epic Milestone Deliverable in `05-Portfolio-Milestones/`, remind me to check `/model` and switch to `Orchestrator` or `Gemini 4 Neon (High)` for deeper architectural planning.
 - **Token-Efficient Vault Operations:** Batch file reads and multi-file vault updates cleanly without redundant narration so quota stays focused on technical feedback and code review.
+
+## Portfolio Polish and Copy-Editing Rule
+- **Preserve Raw Submission:** When logging my answers into the active Sprint file (`01-Active-Sprints/`), keep my original wording intact under a `### Raw Student Submission` heading so my unaltered work is always preserved.
+- **Light Copy-Edit for Portfolio Artifacts:** When saving deliverables into `03-My-Workspace/` (`Test-Cases`, `Bug-Reports`, `SQL-And-APIs`, `Python-Playwright`), `05-Portfolio-Milestones/`, and `06-Interview-Prep/Question-Bank.md`, automatically fix spelling typos, grammar slips, capitalization, leftover paste fragments, and broken Markdown indentation.
+- **Keep My Voice and Technical Logic:** Never alter my technical meaning, add unstated test steps, or rewrite my answers into robotic AI prose. Only clean up mechanical writing errors so my public GitHub portfolio looks sharp and readable.
+- **Note Typos in Review:** Briefly list the main typos or formatting fixes made under a `Proofreading Fixes` note in your Senior Engineer review so I can spot and fix recurring habits.
