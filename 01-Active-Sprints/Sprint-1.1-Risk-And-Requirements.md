@@ -13,6 +13,7 @@ status: in-progress
 - [x] **Lesson 1.1.2:** [[SDLC]] vs. [[STLC]] and [[Shift-Left Testing]]
 - [x] **Lesson 1.1.3:** Reading [[User Story|User Stories]] and Spotting Ambiguity
 - [ ] **Lesson 1.1.4:** Writing [[Gherkin]] ([[Given-When-Then]]) [[Acceptance Criteria]]
+  - [ ] **Remedial Drill 1.1.4b:** Rewriting Concrete, Single-Purpose [[Gherkin]] Scenarios (HR Employee Directory)
 
 ---
 
@@ -188,5 +189,45 @@ Answer these two questions in your own words:
 - **[[Gherkin]]:** A structured plain-English syntax (`Feature`, `Scenario`, `Given`, `When`, `Then`, `And`) used to write clear Acceptance Criteria that double as living documentation and automated test specs.
 - **[[Given-When-Then]]:** `Given` sets the precondition, `When` describes the user or system action, and `Then` asserts the observable outcome. Keep steps focused on *behavior*, not fragile UI selectors.
 
-### Senior Engineer Review
-*(Pending your submission!)*
+### Raw Student Submission (Lesson 1.1.4, Attempt 1)
+```gherkin
+Feature: HR Employee Directory Management
+
+  Scenario: Successfully adding a valid new employee to the directory.
+    Given that the HR admin has opened the add employee form
+    When they have entered valid required and or optional infomation
+    Then the new employee is saved and appears in the directory
+
+  Scenario: Blocking a duplicate Work Email (or missing required field) with an exact inline error message.
+    Given  An existing employee with a specific Work Email is already in directory, and the HR Admin opens the Add Employee form.
+    When They enter a new employee using that same email (even with different uppercase/lowercase letters if you want to test case-insensitivity) and submit.
+    Then The duplicate record is not saved, and the exact inline error message appears.
+
+  Scenario: Case-insensitive partial keyword search, zero-result empty state, or soft-delete hiding an inactive employee from search results
+    Given I am on the Web Tables page with active employee "Cierra Vega" ("cierra@example.com") and deleted employee "Alden Cantrell" ("alden@example.com")
+    When I enter "cie" into the search box
+    Then I should see "Cierra Vega" in the results table
+```
+- **A1:**  Gherkin is a business specification, not an automation script. Focusing on user behavior keeps tests readable for non-technical stakeholders and prevents them from breaking every time a developer updates a CSS class or HTML ID.
+- **A2:** Given-When-Then acts as a shared contract before coding begins. Developers get clear boundaries on what to build, QA gets an exact test blueprint, and both know the story is "done" the moment all Then outcomes pass.
+
+### Senior Engineer Review (Attempt 1)
+- **Status:** Revision Required (Score: **62 / 100**, below the 80% mastery threshold). Quick Check Q1 and Q2 passed and are logged in `06-Interview-Prep/Question-Bank.md`.
+- **Rubric Breakdown:**
+  1. Technical correctness (35%): **20 / 35**
+  2. Test coverage and edge cases (25%): **13 / 25**
+  3. Reasoning and explanations (20%): **19 / 20**
+  4. Code quality and presentation (10%): **4 / 10**
+  5. Independence (10%): **6 / 10**
+- **What You Did Well:**
+  - Both Quick Check answers (A1 and A2) are sharp, accurate, and interview-ready.
+  - Zero HTML tags, CSS classes, or element IDs leaked into the scenarios.
+  - Scenario 3 switched to concrete names and inputs (`"Cierra Vega"`, `"cierra@example.com"`, `"cie"`), which is the right direction.
+- **Exact Mistakes and Hints (Fix in Remedial Drill 1.1.4b):**
+  1. **Vague placeholders instead of concrete test data (Scenarios 1 and 2):** Phrases like `"valid required and or optional infomation"`, `"a specific Work Email"`, and `"the exact inline error message"` force developers and testers to guess. *Hint:* Pull real values directly from your Lesson 1.1.3 rules (a concrete name and email, plus the exact error string `"An employee with this email address already exists."` in quotes).
+  2. **Missing trigger action in Scenario 1:** `When they have entered...` never submits the form. *Hint:* Add the save or submit step using `And`.
+  3. **Prompt text and meta-instructions pasted into Gherkin (Scenarios 2 and 3):** Titles still list multiple `"or"` options copied from the prompt, and Scenario 2's `When` still contains `(even with different uppercase/lowercase letters if you want to test case-insensitivity)`. *Hint:* Give each scenario one specific title for the single rule it tests, and pick one concrete input (for example, submitting `"CIERRA@example.com"` when `"cierra@example.com"` exists) instead of describing the option in parentheses.
+  4. **Unused `Given` setup and untested soft-delete claim (Scenario 3):** You set up deleted employee `"Alden Cantrell"`, then searched `"cie"`. Even if `"Alden Cantrell"` were active, `"cie"` would never match him, so the test does not prove soft-deleted records are hidden. Also, `Then I should see "Cierra Vega"` does not check that non-matching rows are excluded. *Hint:* Make your `Given` setup match what `When` actually queries, and assert both what appears and what must not appear using `And`.
+  5. **Gherkin formatting and consistent domain voice:** Split multi-part `Given` and `Then` lines with the `And` keyword instead of `, and`. Keep one consistent persona (`the HR Admin`) and domain name (`Employee Directory`) across all 3 scenarios instead of switching to `I` and `Web Tables page`.
+- **Proofreading Fixes Noted:** `infomation` should be `information`; `in directory` should be `in the directory`; remove the extra space in `Given  An`; keep lowercase after keywords (`Given an...`, `When the...`, `Then the...`) and avoid trailing periods on `Scenario:` titles.
+- **Next Step:** Complete **Remedial Drill 1.1.4b** in `03-My-Workspace/Current-Submission.md`. Once it passes at 80% or higher, we will archive your clean Gherkin file to `03-My-Workspace/Test-Cases/`, build your Sprint 1.1 cheat sheet in `07-Resources/`, and mark Sprint 1.1 complete.

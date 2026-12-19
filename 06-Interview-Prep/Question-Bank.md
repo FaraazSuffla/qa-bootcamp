@@ -30,3 +30,11 @@
 ### Q2 (Lesson 1.1.3): *"What is the difference between a 'happy path' and an 'edge case' in a user story, and why do developers sometimes miss edge cases?"*
 - **Your Answer:** A happy path is the ideal, standard flow where everything works without errors (such as an HR Admin entering valid employee details and clicking save). An edge case is an unusual or boundary scenario at the extremes of normal use (such as a 100-character hyphenated name, a duplicate email, or losing internet mid-save). Developers often miss edge cases because they focus on core functional logic first under tight sprint deadlines, and anything missing from Acceptance Criteria gets assumed out of scope or overlooked.
 - **Senior Polish Tip:** Lead with the 1-sentence contrast, give 1 concrete boundary example from your own testing, and frame the developer reason empathetically (time pressure and missing Acceptance Criteria, not carelessness).
+
+### Q1 (Lesson 1.1.4): *"Why should Gherkin scenarios describe user behavior and business outcomes instead of clicking specific CSS selectors or checking HTML element IDs?"*
+- **Your Answer:** Gherkin is a business specification, not an automation script. Focusing on user behavior keeps tests readable for non-technical stakeholders and prevents them from breaking every time a developer updates a CSS class or HTML ID.
+- **Senior Polish Tip:** Strong, direct answer. If pressed in an interview, add one concrete contrast: keep selectors inside Page Objects or Playwright locators, and keep Gherkin anchored to user actions like *"submits an invalid email"*.
+
+### Q2 (Lesson 1.1.4): *"When a developer asks 'How do we know when this User Story is done?', how do Acceptance Criteria in Given-When-Then format help both QA and developers?"*
+- **Your Answer:** Given-When-Then acts as a shared contract before coding begins. Developers get clear boundaries on what to build, QA gets an exact test blueprint, and both know the story is "done" the moment all `Then` outcomes pass.
+- **Senior Polish Tip:** Crisp framing. Emphasize that concrete values and exact error strings inside `Given`, `When`, and `Then` are what prevent "works on my machine" debates at Sprint review.

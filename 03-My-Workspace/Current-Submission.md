@@ -1,77 +1,59 @@
-# Interactive Lesson 1.1.4: Writing Gherkin (Given-When-Then) Acceptance Criteria
+# Interactive Lesson 1.1.4b: Writing Concrete, Single-Purpose Gherkin Scenarios (Remedial Drill)
 **Epic:** Epic 1: The QA Mindset and Manual Testing Foundations | **Sprint:** 1.1: Risk and Requirements | **Status:** In Progress
 
-> [!info]+ 1. Concept (15 to 20 mins)
-> Once your team resolves ambiguities in a [[User Story]], you lock those decisions into **[[Acceptance Criteria]]**: the exact conditions a feature must pass before it can be marked Done.
->
-> One of the cleanest ways to write Acceptance Criteria is **[[Gherkin]]**, a structured plain-English format built around **[[Given-When-Then]]**:
-> - **Feature:** The capability being built (for example, `Employee Directory Management`).
-> - **Scenario:** One specific rule or behavior to verify (happy path, negative validation, or edge case).
-> - **Given:** The starting state or precondition *before* the user acts (for example, `Given an HR Admin is on the Employee Directory page`).
-> - **When:** The action the user or system takes (for example, `When the HR Admin searches for "cierra"`).
-> - **Then:** The observable result you assert (for example, `Then only matching active employee rows are displayed`).
-> - **And:** Adds extra preconditions, actions, or checks without repeating `Given`, `When`, or `Then`.
->
-> **Golden Rule (Behavior Over Implementation):** Write Gherkin about *what* the user does and sees, never *how* the HTML is wired.
-> - **Bad (Imperative and brittle):** `When I click "#submit" and check if ".form-control:invalid" has red border`
-> - **Good (Declarative and durable):** `When the user submits an invalid email format, Then the form stays open and displays an invalid-email error`
->
-> Why? Later in Epic 4, Playwright scripts will read these exact scenarios as a test blueprint, and HTML IDs change far more often than business rules.
+> [!abstract]+ Learning Objectives
+> By the end of this remedial drill, you will be able to:
+> - Write single-purpose `Scenario:` titles that each verify one specific business rule.
+> - Replace vague placeholders with concrete sample values and exact quoted error messages.
+> - Align `Given` preconditions, `When` trigger actions, and `Then`/`And` assertions so every seeded record is genuinely tested.
+> - Apply consistent domain language (`the HR Admin`, `Employee Directory`) and clean `And` formatting with zero HTML or CSS selectors.
 
-> [!example]+ 2. Step-by-Step Walkthrough (30 to 45 mins)
-> Let's trace how a live UI flow maps cleanly into declarative Gherkin using [DemoQA Web Tables](https://demoqa.com/webtables).
-> - [ ] Step 1: Open [DemoQA Web Tables](https://demoqa.com/webtables) in Chrome and press `F12` to open DevTools.
-> - [ ] Step 2: Click **Add**, type `not-an-email` in **Email**, fill the remaining fields with valid text/numbers, and click **Submit**. Notice the form stays open and the Email input gets a red border (inspect it to see `border-color` or `:invalid`).
-> - [ ] Step 3: Now translate that check into **Given-When-Then** *without* mentioning CSS borders or IDs:
->   - `Given` the HR Admin has opened the Add Employee form
->   - `When` they enter an invalid email format `"not-an-email"` and submit the form
->   - `Then` the record is not added to the table
->   - `And` the Email field indicates an invalid input error
-> - [ ] Step 4: Next, close the modal and type `Vega` into the **Type to search** box. Observe how the table updates instantly from 3 rows to 1 matching row (`Cierra Vega`).
-> - [ ] Step 5: Draft a mental `Given-When-Then` for that search flow: what was true *before* typing (`Given` existing employee records), what happened (`When` searching `"Vega"`), and what changed (`Then` only `Cierra Vega` appears).
-> - [ ] Step 6: Clear the search box and type `zzzzzz` so zero rows appear. Notice the `"No rows found"` state. Think about how you would assert that empty state in a `Then` step.
+> [!info]+ 1. Concept (10 to 15 mins)
+> Good [[Gherkin]] reads like an exact contract that a developer can build and a Playwright test can execute without asking follow-up questions. Here are the 4 discipline rules, shown with a **SauceDemo Login** example:
+>
+> 1. **One Scenario, One Rule:** Never leave prompt `"or"` lists in a `Scenario:` title or parenthetical notes inside steps.
+>    - **Weak:** `Scenario: Blocked user (or missing password) shows an error.`
+>    - **Strong:** `Scenario: Locked-out user is blocked from logging in`
+> 2. **Concrete Inputs and Exact Quoted Outputs:** Replace vague wording like `"a specific user"` or `"the exact error message"` with real test data and quoted expected text.
+>    - **Weak:** `When the shopper enters a blocked username and submits` / `Then the exact error message appears`
+>    - **Strong:** `When the shopper logs in with username "locked_out_user" and password "secret_sauce"` / `Then the error banner displays "Epic sadface: Sorry, this user has been locked out."`
+> 3. **Every `Given` Record Must Be Tested:** If you seed a second user or an inactive state in `Given`, your `When` and `Then` must actually exercise that record. Also remember to include the submit or save action in `When`.
+> 4. **Use `And` and Keep One Persona:** Split multi-part `Given`, `When`, or `Then` conditions onto separate lines starting with `And` instead of joining clauses with `, and`. Keep one consistent third-person persona (`the HR Admin`) and domain name (`Employee Directory`) across the entire `Feature`.
 
-> [!todo]+ 3. Hands-On Task (45 to 60 mins)
-> Take the **HR Employee Directory** User Story and the concrete pre-dev rules you created in Lesson 1.1.3, and write **3 complete [[Gherkin]] Acceptance Criteria scenarios** inside **My Task Answers**:
+> [!example]+ 2. Step-by-Step Walkthrough (15 mins)
+> Use your own Lesson 1.1.3 notes before writing a single line of Gherkin:
+> - [ ] Step 1: Open `03-My-Workspace/Test-Cases/Lesson-1.1.3-HR-Directory-User-Story-Ambiguities.md` and review your 3 Pre-Dev Business Rules (case-insensitive duplicate Work Email error, `>= 2` character partial search, and `Status = Inactive` soft delete).
+> - [ ] Step 2: Pick concrete employee records for each scenario (full names, work emails, and any required fields). Check that each record seeded in `Given` actually matters to the `When` step.
+> - [ ] Step 3: Draft your 3 scenarios using `Given`, `When`, `Then`, and `And`. Check that every `When` includes an explicit submit or search action, and every `Then` asserts exact observable outcomes (including what must NOT appear).
+> - [ ] Step 4: Read every line out loud. Delete any leftover `"or"` prompt phrasing, parenthetical hints, extra spaces, trailing periods on `Scenario:` titles, or mentions of `Web Tables page` / `I`.
+
+> [!todo]+ 3. Hands-On Task (30 to 40 mins)
+> Rewrite **3 clean, portfolio-ready [[Gherkin]] scenarios** under one `Feature: HR Employee Directory Management` block inside **My Task Answers**:
 >
-> > **User Story:** *"As an HR Admin, I want to add new employees to the directory and search for them by keyword, so that I can quickly find and manage staff records."*
+> 1. **Scenario 1 (Happy Path, Add New Employee):** Use concrete values for a new employee (for example, First Name, Last Name, Work Email, and optional fields if you include them). Include an explicit submit action in `When`, and use `Then` + `And` to confirm the employee is saved and appears in the `Employee Directory`.
+> 2. **Scenario 2 (Negative Validation, Case-Insensitive Duplicate Work Email):** Seed one concrete existing employee and email in `Given`, open the Add Employee form using `And`, submit a new employee using a different-case version of that exact email in `When`, and assert with `Then` + `And` that the duplicate record is not saved and displays the exact inline error `"An employee with this email address already exists."`.
+> 3. **Scenario 3 (Focused Search or Soft-Delete Edge Case, pick ONE):**
+>    - **Option A (Soft-Delete Hides Inactive Employee):** Seed an active employee and a soft-deleted (`Inactive`) employee whose name or email you actually search for in `When`, and assert that the inactive employee is excluded (or the zero-result empty state appears if no active employee matches).
+>    - **Option B (Case-Insensitive Partial Search Excludes Non-Matches):** Seed at least two active employees with distinct names, search a lowercase partial keyword (`>= 2` characters), and assert with `Then` + `And` that the matching employee appears and the non-matching employee is not shown.
+>    - *(Optional Bonus Scenario 4: Zero-result search empty state, or rehiring a soft-deleted Work Email.)*
 >
-> Include these **3 distinct Scenarios** under one `Feature:` block:
-> 1. **Scenario 1 (Happy Path):** Successfully adding a valid new employee to the directory.
-> 2. **Scenario 2 (Negative / Validation Path):** Blocking a duplicate Work Email (or missing required field) with an exact inline error message.
-> 3. **Scenario 3 (Search or Soft-Delete Edge Case):** Case-insensitive partial keyword search, zero-result empty state, or soft-delete hiding an inactive employee from search results (bonus challenge: test the rehire edge case we flagged!).
->
-> **Strict Checklist Before Submitting:**
-> - Every scenario has `Scenario:`, `Given`, `When`, and `Then` (using `And` where needed).
-> - Use concrete sample values (like `"ada.lovelace@company.com"` or `"cie"`) instead of vague placeholders like `"valid data"`.
-> - Zero HTML tags, CSS selectors, or element IDs (`#submit`, `<div>`, `rgb(220, 53, 69)`).
-> - Proofread for typos before submitting!
+> **Pre-Submit Checklist:**
+> - [ ] One clear rule per `Scenario:` title (zero `"or"` option lists, zero trailing periods).
+> - [ ] Concrete sample values and the exact quoted duplicate-email error message.
+> - [ ] Explicit submit or search trigger in every `When`.
+> - [ ] Separate `And` lines used instead of `, and` chains.
+> - [ ] Consistent `the HR Admin` persona and `Employee Directory` wording (zero `I`, zero `Web Tables page`, zero HTML/CSS selectors).
+> - [ ] Proofread for spelling, spacing, and lowercase text after Gherkin keywords (`Given an...`, `When the...`, `Then the...`).
 
 ### My Task Answers
-*(Write your Feature and 3 Gherkin scenarios below)*
+*(Write your Feature and 3 clean Gherkin scenarios below)*
 ```gherkin
-Feature: HR Employee Directory Management
 
-  Scenario: 
-    Given 
-    When 
-    Then 
-
-  Scenario: 
-    Given 
-    When 
-    Then 
-
-  Scenario: 
-    Given 
-    When 
-    Then 
 ```
 
 > [!question]+ 4. Quick Check (Interview Prep)
-> **Q1:** *"Why should Gherkin scenarios describe user behavior and business outcomes instead of clicking specific CSS selectors or checking HTML element IDs?"*
-> **Q2:** *"When a developer asks 'How do we know when this User Story is done?', how do Acceptance Criteria in Given-When-Then format help both QA and developers?"*
+> *(Lesson 1.1.4 Q1 and Q2 already passed and are saved in `06-Interview-Prep/Question-Bank.md`.)*
+> **Q1:** *"A junior teammate writes: `Given an existing user is in the system, When I sign up with the same email, Then an error appears.` What 2 concrete flaws make this Gherkin scenario weak for developers and QA, and how would you ask them to tighten it?"*
 
 ### My Quick Check Answers
 - **A1:** 
-- **A2:** 
