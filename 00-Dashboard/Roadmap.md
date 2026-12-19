@@ -1,12 +1,12 @@
 # Agile QA Automation Bootcamp Roadmap (Python and Playwright)
 
 **Current Epic:** Epic 1: The QA Mindset and Manual Testing Foundations
-**Current Sprint:** Sprint 1.1: Risk and Requirements
+**Current Sprint:** Sprint 1.2: QA Foundations and Traceability
 
 ---
 
 ## Epic 1: The QA Mindset and Manual Testing Foundations
-- [ ] **Sprint 1.1: Risk and Requirements** (QA vs. QC, SDLC and STLC, reading user stories, Gherkin Given-When-Then acceptance criteria)
+- [x] **Sprint 1.1: Risk and Requirements** (QA vs. QC, SDLC and STLC, reading user stories, Gherkin Given-When-Then acceptance criteria)
 - [ ] **Sprint 1.2: QA Foundations and Traceability** (Test levels, Test Pyramid, test types including Smoke, Sanity, and Regression, Defect Lifecycle, Requirements Traceability Matrix)
 - [ ] **Sprint 1.3: Test Design Techniques** (Equivalence Partitioning, Boundary Value Analysis, Decision Tables, State Transition testing)
 - [ ] **Sprint 1.4: Exploratory Testing, Jira and Bug Triage** (Session-based exploratory testing, Agile ceremonies, Jira bug workflows, Severity vs. Priority, reproducible bug reporting)

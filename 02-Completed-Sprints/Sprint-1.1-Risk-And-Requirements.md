@@ -1,7 +1,7 @@
 ---
 epic: 1
 sprint: 1.1
-status: in-progress
+status: completed
 ---
 
 # Sprint 1.1: Risk and Requirements
@@ -12,8 +12,8 @@ status: in-progress
 - [x] **Lesson 1.1.1:** [[Quality Assurance (QA)]] vs. [[Quality Control (QC)]] and [[Risk-Based Testing]]
 - [x] **Lesson 1.1.2:** [[SDLC]] vs. [[STLC]] and [[Shift-Left Testing]]
 - [x] **Lesson 1.1.3:** Reading [[User Story|User Stories]] and Spotting Ambiguity
-- [ ] **Lesson 1.1.4:** Writing [[Gherkin]] ([[Given-When-Then]]) [[Acceptance Criteria]]
-  - [ ] **Remedial Drill 1.1.4b:** Rewriting Concrete, Single-Purpose [[Gherkin]] Scenarios (HR Employee Directory)
+- [x] **Lesson 1.1.4:** Writing [[Gherkin]] ([[Given-When-Then]]) [[Acceptance Criteria]]
+  - [x] **Remedial Drill 1.1.4b:** Rewriting Concrete, Single-Purpose [[Gherkin]] Scenarios (HR Employee Directory)
 
 ---
 
@@ -231,3 +231,52 @@ Feature: HR Employee Directory Management
   5. **Gherkin formatting and consistent domain voice:** Split multi-part `Given` and `Then` lines with the `And` keyword instead of `, and`. Keep one consistent persona (`the HR Admin`) and domain name (`Employee Directory`) across all 3 scenarios instead of switching to `I` and `Web Tables page`.
 - **Proofreading Fixes Noted:** `infomation` should be `information`; `in directory` should be `in the directory`; remove the extra space in `Given  An`; keep lowercase after keywords (`Given an...`, `When the...`, `Then the...`) and avoid trailing periods on `Scenario:` titles.
 - **Next Step:** Complete **Remedial Drill 1.1.4b** in `03-My-Workspace/Current-Submission.md`. Once it passes at 80% or higher, we will archive your clean Gherkin file to `03-My-Workspace/Test-Cases/`, build your Sprint 1.1 cheat sheet in `07-Resources/`, and mark Sprint 1.1 complete.
+
+### Raw Student Submission (Remedial Drill 1.1.4b)
+```gherkin
+Feature: HR Employee Directory Management
+
+  Scenario: HR Admin adds a new active employee with required and optional details
+    Given the HR Admin is on the Employee Directory page
+    And the HR Admin opens the Add Employee form
+    When the HR Admin enters First Name "Nadia", Last Name "Kowalski", Work Email "nadia.kowalski@company.com", and Department "Engineering"
+    And the HR Admin submits the Add Employee form
+    Then the new employee record is saved
+    And "Nadia Kowalski" with Work Email "nadia.kowalski@company.com" and Department "Engineering" appears in the Employee Directory
+
+  Scenario: Duplicate work email is rejected regardless of letter case
+    Given an active employee "David Chen" exists with Work Email "david.chen@company.com"
+    And the HR Admin opens the Add Employee form
+    When the HR Admin enters First Name "David", Last Name "Chen", and Work Email "DAVID.CHEN@company.com"
+    And the HR Admin submits the Add Employee form
+    Then the duplicate employee record is not saved
+    And the inline error message "An employee with this email address already exists." is displayed
+
+  Scenario: Soft-deleted inactive employee is excluded from partial keyword search results
+    Given an active employee "Tariq Hassan" exists with Work Email "tariq.hassan@company.com"
+    And a soft-deleted employee "Tariq Patel" exists with Status "Inactive" and Work Email "tariq.patel@company.com"
+    And the HR Admin is on the Employee Directory page
+    When the HR Admin searches for "ta" in the Employee Directory search bar
+    Then "Tariq Hassan" appears in the Employee Directory
+    And "Tariq Patel" does not appear in the Employee Directory
+
+```
+- **A1:** First, vague placeholders like "an existing user", "the same email", and "an error appears" leave developers guessing exact validation rules (like case sensitivity) and UI text—I would ask them to use concrete sample values (e.g., "david.chen@company.com") and quote the exact expected error message. Second, "sign up" blurs data entry with the submit action and fails to confirm the duplicate was blocked, so I would ask them to use a consistent third-person persona, add an explicit submit step with And, and assert both that the record is not saved and that the error displays.
+
+### Senior Engineer Review (Remedial Drill 1.1.4b)
+- **Status:** Passed (**96 / 100**). Lesson 1.1.4 and **Sprint 1.1** are complete.
+- **Rubric Breakdown:**
+  1. Technical correctness (35%): **34 / 35**
+  2. Test coverage and edge cases (25%): **23 / 25**
+  3. Reasoning and explanations (20%): **20 / 20**
+  4. Code quality and presentation (10%): **10 / 10**
+  5. Independence (10%): **9 / 10**
+- **What You Did Well:**
+  - Every single gap from Attempt 1 was resolved cleanly: single-purpose titles, concrete names and emails, exact quoted error string (`"An employee with this email address already exists."`), explicit submit actions with `And`, and consistent `the HR Admin` / `Employee Directory` language.
+  - Scenario 3's test data design is sharp: pairing active `"Tariq Hassan"` with soft-deleted `"Tariq Patel"` and searching `"ta"` verifies case-insensitivity, the 2-character threshold, and soft-delete exclusion in one focused check with zero unused setup.
+  - Quick Check A1 accurately spots both specification flaws and gives practical, collaborative review feedback.
+- **Senior QA Nuances to Keep in Mind:**
+  1. **Isolate the unique constraint in Scenario 2:** Because both the existing employee and the submitted form use `"David"` `"Chen"`, a buggy backend that deduplicates on full name instead of email could still pass the test. Using a different name (for example, `"Daniel"` `"Brooks"`) with `"DAVID.CHEN@company.com"` proves the rejection is triggered strictly by Work Email.
+  2. **Queue remaining edge cases for Milestone 1 and Epic 4:** Keep zero-result empty states (`"No rows found"`) and rehiring a soft-deleted Work Email on your test backlog when building full test suites.
+- **Proofreading Fixes:** Zero typos in the Gherkin scenarios. Replaced one em-dash (`text—I`) with a period when archiving Quick Check A1 into `06-Interview-Prep/Question-Bank.md`.
+- **Sprint 1.1 Artifacts Archived:** Saved clean Gherkin specs to `03-My-Workspace/Test-Cases/Lesson-1.1.4-HR-Directory-Gherkin-Acceptance-Criteria.md` and generated the Sprint 1.1 reference guide in `07-Resources/Sprint-1.1-Risk-Requirements-And-Gherkin-Cheat-Sheet.md`.
